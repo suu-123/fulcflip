@@ -1,0 +1,630 @@
+:root {
+  --bg: #f7f7f4;
+  --bg-surface: #ffffff;
+  --text: #111110;
+  --text-muted: #62625d;
+  --accent: #f4b400;
+  --border: rgba(17, 17, 16, 0.12);
+  --border-strong: rgba(17, 17, 16, 0.25);
+  --font-main: 'M PLUS Code Latin', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Navbar fija y limpia */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(247, 247, 244, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.nav-brand img.logo-full {
+  height: 28px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-family: var(--font-main);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.btn:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+/* Estrella flotante decorativa que gira con el scroll */
+.floating-star {
+  position: fixed;
+  right: -90px;
+  bottom: -90px;
+  width: 320px;
+  height: 320px;
+  opacity: 0.09;
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll vertical por secciones (index.html) */
+.snap-container {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  perspective: 1200px;
+}
+
+.snap-section {
+  min-height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 110px 8% 70px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.snap-section.alt-bg {
+  background: #efefea;
+}
+
+/* Puntos laterales de navegación */
+.section-dots {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 90;
+}
+
+.section-dots a {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--text-muted);
+  background: transparent;
+  transition: all 0.25s ease;
+}
+
+.section-dots a.active,
+.section-dots a:hover {
+  background: var(--accent);
+  border-color: var(--text);
+  transform: scale(1.3) rotate(45deg);
+}
+
+/* Tipografía */
+.eyebrow {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  display: inline-block;
+  transform: rotate(45deg);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  max-width: 920px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+
+p.lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin-bottom: 34px;
+}
+
+/* Pilares minimalistas en index */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  max-width: 1020px;
+  margin-top: 18px;
+}
+
+.pillar-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 32px;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+.pillar-item:hover {
+  transform: translateY(-6px) rotate(-0.8deg);
+  border-color: var(--text);
+}
+
+.pillar-item span {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.pillar-item h3 {
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.pillar-item p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Indicador de scroll */
+.scroll-cue {
+  position: absolute;
+  bottom: 32px;
+  left: 8%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.scroll-cue:hover {
+  color: var(--text);
+  transform: translateX(6px);
+}
+
+.scroll-cue::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ===================================================
+   ANIMACIONES WAPA DE ENTRADA (GIRO + DESLIZAMIENTO)
+   =================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateX(-60px) rotate(-3deg) scale(0.97);
+  transform-origin: left center;
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.reveal.from-right {
+  transform: translateX(60px) rotate(3deg) scale(0.97);
+  transform-origin: right center;
+}
+
+.reveal.tilt-in {
+  transform: translateY(50px) rotate(-4deg) skewY(2deg);
+  transform-origin: left bottom;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateX(0) translateY(0) rotate(0deg) skewY(0deg) scale(1);
+}
+
+/* ===================================================
+   SLIDER HORIZONTAL FULLSCREEN PARA apps.html
+   =================================================== */
+.apps-body {
+  overflow: hidden;
+  height: 100vh;
+}
+
+.slider-viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slider-track {
+  display: flex;
+  width: 200vw;
+  height: 100vh;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.app-slide {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 10% 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-slide.panopt-slide {
+  background: var(--bg);
+}
+
+.app-slide.demonbound-slide {
+  background: #ecece6;
+}
+
+/* Animación interna de cada slide al activarse */
+.slide-content {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateX(48px) rotate(2.5deg);
+  transition:
+    opacity 0.7s ease 0.15s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.app-slide.is-active .slide-content {
+  opacity: 1;
+  transform: translateX(0) rotate(0deg);
+}
+
+.app-slide h1 {
+  font-size: clamp(3rem, 7vw, 6.2rem);
+  margin-bottom: 22px;
+}
+
+.app-slide p.lead {
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  max-width: 680px;
+}
+
+/* Marca de agua sutil con el número */
+.slide-bg-num {
+  position: absolute;
+  right: 8%;
+  bottom: 12%;
+  font-size: clamp(6rem, 18vw, 16rem);
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(17, 17, 16, 0.045);
+  pointer-events: none;
+  user-select: none;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-slide.is-active .slide-bg-num {
+  transform: rotate(-4deg) translateY(-10px);
+}
+
+/* Controles inferiores del slider */
+.slider-controls {
+  position: fixed;
+  bottom: 36px;
+  left: 10%;
+  right: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 80;
+}
+
+.slider-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+}
+
+.progress-bar {
+  width: 90px;
+  height: 2px;
+  background: var(--border-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 50%;
+  background: var(--text);
+  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.arrow-group {
+  display: flex;
+  gap: 10px;
+}
+
+.slider-arrow {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-main);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.slider-arrow:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--bg);
+  transform: scale(1.06);
+}
+
+.slider-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ===================================================
+   MODAL / POPUP ASK DEMO
+   =================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 16, 0.45);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--bg-surface);
+  color: var(--text);
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 36px;
+  border: 1px solid var(--border-strong);
+  position: relative;
+  animation: modalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(20px) rotate(-1.5deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.modal-box h3 {
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-main);
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--text);
+  background: #ffffff;
+}
+
+.modal-submit {
+  width: 100%;
+  padding: 14px;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  font-family: var(--font-main);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-submit:hover {
+  background: var(--accent);
+  color: var(--text);
+}
+
+.form-status {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: #2f5e2e;
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav-links,
+  .section-dots,
+  .floating-star {
+    display: none;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .app-slide {
+    padding: 100px 7% 120px;
+  }
+  .slider-controls {
+    left: 7%;
+    right: 7%;
+  }
+}

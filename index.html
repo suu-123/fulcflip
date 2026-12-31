@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fulcflip Tech</title>
+  <link rel="icon" type="image/png" sizes="any" href="./logo.png" />
+<link rel="shortcut icon" type="image/png" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Code+Latin:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Estrella decorativa que gira al scrollear -->
+  <img src="logo.png" alt="" class="floating-star" id="floatingStar" aria-hidden="true" />
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a href="#hero" class="nav-brand">
+      <img src="full.png" alt="Fulcflip Tech" class="logo-full" />
+    </a>
+    <nav class="nav-links">
+      <a href="#hero" class="active">Overview</a>
+      <a href="#approach">Approach</a>
+      <a href="#connect">Connect</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="apps.html" class="btn">View apps</a>
+      <a href="https://discord.com/invite/tA6bZ8UQnv" target="_blank" rel="noopener noreferrer" class="btn">Discord</a>
+      <button class="btn btn-primary" data-open-demo>Ask Demo</button>
+    </div>
+  </header>
+
+  <!-- Puntos laterales de navegación por divs -->
+  <aside class="section-dots" aria-label="Section navigation">
+    <a href="#hero" class="active" title="Overview"></a>
+    <a href="#approach" title="Approach"></a>
+    <a href="#connect" title="Connect"></a>
+  </aside>
+
+  <!-- Contenedor con Scroll Snap -->
+  <main class="snap-container" id="snapContainer">
+
+    <!-- SECCIÓN 1: HERO -->
+    <section id="hero" class="snap-section">
+      <div class="reveal">
+        <div class="eyebrow">Fulcflip Tech — 01</div>
+        <h1>Software built for clarity before disruption occurs.</h1>
+        <p class="lead">
+          Independent engineering focused on high-throughput systems, tactical context, and interactive digital worlds.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="apps.html" class="btn btn-primary">View apps →</a>
+          <button class="btn" data-open-demo>Ask Demo</button>
+        </div>
+      </div>
+      <a href="#approach" class="scroll-cue">Scroll down</a>
+    </section>
+
+    <!-- SECCIÓN 2: ENFOQUE -->
+    <section id="approach" class="snap-section alt-bg">
+      <div class="reveal from-right">
+        <div class="eyebrow">Approach — 02</div>
+        <h2>Minimal overhead. Maximum signal.</h2>
+        <p class="lead">
+          Every project under Fulcflip Tech is built with clean architecture, predictable performance, and clear intent.
+        </p>
+        <div class="pillars">
+          <div class="pillar-item">
+            <span>01 / INFRASTRUCTURE</span>
+            <h3>Real-Time Ready</h3>
+            <p>Designed to ingest, organize, and surface critical context without latency bottlenecks.</p>
+          </div>
+          <div class="pillar-item">
+            <span>02 / DESIGN</span>
+            <h3>Low Friction</h3>
+            <p>Direct interfaces stripped of visual noise so the actual system stays front and center.</p>
+          </div>
+          <div class="pillar-item">
+            <span>03 / INDEPENDENCE</span>
+            <h3>Built From Scratch</h3>
+            <p>Original software and worlds developed autonomously with long-term technical ownership.</p>
+          </div>
+        </div>
+      </div>
+      <a href="#connect" class="scroll-cue">Next section</a>
+    </section>
+
+    <!-- SECCIÓN 3: CONNECT -->
+    <section id="connect" class="snap-section">
+      <div class="reveal tilt-in">
+        <div class="eyebrow">Connect — 03</div>
+        <h2>Explore what we are building.</h2>
+        <p class="lead">
+          Open our fullscreen apps viewer, join the Discord server, or request a demo directly.
+        </p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="apps.html" class="btn btn-primary">View apps →</a>
+          <a href="https://discord.com/invite/tA6bZ8UQnv" target="_blank" rel="noopener noreferrer" class="btn">Join Discord ↗</a>
+          <button class="btn" data-open-demo>Ask Demo</button>
+        </div>
+      </div>
+      <a href="#hero" class="scroll-cue">Back to top</a>
+    </section>
+
+  </main>
+
+  <!-- POPUP / MODAL ASK DEMO -->
+  <div class="modal-overlay" id="demoModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="demoModalTitle">
+      <button class="modal-close" id="closeDemoModal" aria-label="Close modal">&times;</button>
+      <div class="eyebrow">Contact / Demo Request</div>
+      <h3 id="demoModalTitle">Interested in our software?</h3>
+
+      <form id="demoForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="businessEmail">Business Email *</label>
+          <input type="email" id="businessEmail" required />
+        </div>
+
+        <div class="form-group">
+          <label for="company">Company / Institution *</label>
+          <input type="text" id="company" required />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country *</label>
+          <select id="country" required>
+            <option value="">Select...</option>
+            <option value="ES">Spain</option>
+            <option value="US">United States</option>
+            <option value="UK">United Kingdom</option>
+            <option value="OTHER">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="project">Tell us about your project</label>
+          <textarea id="project" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="modal-submit">Request a Demo →</button>
+        <div class="form-status" id="formStatus">Demo request submitted (preview).</div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

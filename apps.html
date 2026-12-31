@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apps — Fulcflip Tech</title>
+  <link rel="icon" type="image/png" sizes="any" href="./logo.png" />
+<link rel="shortcut icon" type="image/png" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Code+Latin:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="apps-body">
+
+  <!-- Estrella decorativa que gira al cambiar de app -->
+  <img src="logo.png" alt="" class="floating-star" id="floatingStar" aria-hidden="true" />
+
+  <header class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="full.png" alt="Fulcflip Tech" class="logo-full" />
+    </a>
+    <div class="nav-actions">
+      <a href="https://discord.com/invite/tA6bZ8UQnv" target="_blank" rel="noopener noreferrer" class="btn">Discord</a>
+      <a href="index.html" class="btn btn-primary">← Home</a>
+    </div>
+  </header>
+
+  <main class="slider-viewport">
+    <div class="slider-track" id="sliderTrack">
+
+      <!-- SLIDE 1: PANOPT -->
+      <section class="app-slide panopt-slide is-active">
+        <div class="slide-content">
+          <div class="eyebrow">01 / Data Infrastructure</div>
+          <h1>Panopt</h1>
+          <p class="lead">
+            Mass data infrastructure engineered to process real-time streams, continuous threat vectors, and synthesized tactical context before disruption occurs.
+          </p>
+          <div>
+            <a href="#" class="btn btn-primary">FILL HERE</a>
+          </div>
+        </div>
+        <div class="slide-bg-num">01</div>
+      </section>
+
+      <!-- SLIDE 2: DEMONBOUND -->
+      <section class="app-slide demonbound-slide">
+        <div class="slide-content">
+          <div class="eyebrow">02 / Indie RPG — In Development</div>
+          <h1>Demonbound</h1>
+          <p class="lead">
+            Demonbound is an Indie turn-based, 2D and pixelart-like RPG project in development about a story of medieval fantasy, with it's own fictional cosmology and mythology.
+          </p>
+          <div>
+            <a href="#" class="btn btn-primary">FILL HERE</a>
+          </div>
+        </div>
+        <div class="slide-bg-num">02</div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Controles inferiores: progreso + flechas -->
+  <div class="slider-controls">
+    <div class="slider-progress">
+      <span id="slideCounter">01 / 02</span>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+    <div class="arrow-group">
+      <button class="slider-arrow" id="prevSlide" aria-label="Previous app" disabled>←</button>
+      <button class="slider-arrow" id="nextSlide" aria-label="Next app">→</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
